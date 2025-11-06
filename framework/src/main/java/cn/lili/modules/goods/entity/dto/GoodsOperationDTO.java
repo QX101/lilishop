@@ -1,5 +1,7 @@
 package cn.lili.modules.goods.entity.dto;
 
+import cn.lili.modules.goods.entity.dos.GoodsModel;
+
 import cn.lili.common.validation.EnumValue;
 import cn.lili.modules.goods.entity.enums.GoodsSalesModeEnum;
 import cn.lili.modules.goods.entity.enums.GoodsTypeEnum;
@@ -77,6 +79,9 @@ public class GoodsOperationDTO implements Serializable {
 
     @ApiModelProperty(value = "商品图片")
     private List<String> goodsGalleryList;
+
+    @ApiModelProperty(value = "商品3D模型")
+    private List<GoodsModel> goodsModelList;
 
     @ApiModelProperty(value = "运费模板id,不需要运费模板时值是0", required = true)
     @NotNull(message = "运费模板不能为空，没有运费模板时，传值0")

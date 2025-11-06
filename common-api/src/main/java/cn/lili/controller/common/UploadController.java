@@ -76,8 +76,13 @@ public class UploadController {
         }
 
 
-        if (!CharSequenceUtil.containsAny(Objects.requireNonNull(file.getContentType()).toLowerCase(), "image", "video")) {
-            throw new ServiceException(ResultCode.FILE_TYPE_NOT_SUPPORT);
+        // 允许上传图片、视频和3D模型文件
+        if (!CharSequenceUtil.containsAny(Objects.requireNonNull(file.getContentType()).toLowerCase(), "image", "video", "model", "application/octet-stream")) {
+            // 额外检查常见的3D模型文件扩展名
+            String fileName = file.getOriginalFilename();
+            if (fileName != null && !CharSequenceUtil.endWithAny(fileName.toLowerCase(), ".glb", ".gltf", ".obj", ".fbx", ".3ds", ".stl")) {
+                throw new ServiceException(ResultCode.FILE_TYPE_NOT_SUPPORT);
+            }
         }
 
         if (CharSequenceUtil.isNotBlank(base64)) {

@@ -120,6 +120,9 @@ public class GoodsServiceImpl extends ServiceImpl<GoodsMapper, Goods> implements
     private WholesaleService wholesaleService;
 
     @Autowired
+    private GoodsModelService goodsModelService;
+
+    @Autowired
     private Cache<GoodsVO> cache;
 
     @Override
@@ -189,6 +192,13 @@ public class GoodsServiceImpl extends ServiceImpl<GoodsMapper, Goods> implements
         if (goodsOperationDTO.getGoodsGalleryList() != null && !goodsOperationDTO.getGoodsGalleryList().isEmpty()) {
             this.goodsGalleryService.add(goodsOperationDTO.getGoodsGalleryList(), goods.getId());
         }
+        //添加商品3D模型
+        if (goodsOperationDTO.getGoodsModelList() != null && !goodsOperationDTO.getGoodsModelList().isEmpty()) {
+            this.goodsModelService.add(goodsOperationDTO.getGoodsModelList(), goods.getId());
+        } else {
+            //如果没有3D模型，则删除原有模型
+            this.goodsModelService.removeByGoodsId(goods.getId());
+        }
         this.generateEs(goods);
     }
 
@@ -252,6 +262,11 @@ public class GoodsServiceImpl extends ServiceImpl<GoodsMapper, Goods> implements
         List<GoodsSkuVO> goodsListByGoodsId = goodsSkuService.getGoodsListByGoodsId(goodsId);
         if (goodsListByGoodsId != null && !goodsListByGoodsId.isEmpty()) {
             goodsVO.setSkuList(goodsListByGoodsId);
+        }
+        //商品3D模型赋值
+        List<GoodsModel> goodsModelList = goodsModelService.goodsModelList(goodsId);
+        if (goodsModelList != null && !goodsModelList.isEmpty()) {
+            goodsVO.setGoodsModelList(goodsModelList);
         }
         //商品分类名称赋值
         List<String> categoryName = new ArrayList<>();

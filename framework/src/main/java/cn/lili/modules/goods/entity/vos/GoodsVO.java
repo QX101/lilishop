@@ -1,6 +1,7 @@
 package cn.lili.modules.goods.entity.vos;
 
 import cn.lili.modules.goods.entity.dos.Goods;
+import cn.lili.modules.goods.entity.dos.GoodsModel;
 import cn.lili.modules.goods.entity.dos.Wholesale;
 import cn.lili.modules.goods.entity.dto.GoodsParamsDTO;
 import io.swagger.annotations.ApiModelProperty;
@@ -35,4 +36,7 @@ public class GoodsVO extends Goods {
 
     @ApiModelProperty(value = "批发商品消费规则列表")
     private List<Wholesale> wholesaleList;
+
+    @ApiModelProperty(value = "商品3D模型列表")
+    private List<GoodsModel> goodsModelList;
 }
